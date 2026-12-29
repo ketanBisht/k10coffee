@@ -73,7 +73,7 @@ export function PersonalityQuiz({
   const handleShare = async () => {
     if (!resultId) return;
     const p = PERSONALITIES[resultId];
-    const shareText = `My caffeine personality is "${p.title}" ☕ — ${p.subtitle}. Discover yours with Mochi at buyk10!`;
+    const shareText = `My caffeine personality is "${p.title}" ☕ — ${p.subtitle}. Help wake up k10 at wakeupk10!`;
     const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
     try {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, DM_Sans, Caveat, JetBrains_Mono } from "next/font/google";
+import { WakeupProvider } from "@/components/WakeupContext";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -28,9 +30,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "buyk10 — The Internet Coffee Shop",
+  title: "wakeupk10 — Help Wake Up k10 With Coffee",
   description:
-    "An indie internet café with questionable coding advice, free caffeine personality tests, and optional direct UPI coffee tips.",
+    "A playful panda-guided tip jar to help wake up k10 with coffee. Free caffeine personality quiz, lucky draw, self-acknowledged loyalty stamps, and direct UPI tips.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,7 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${dmSans.variable} ${caveat.variable} ${jetbrainsMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-cream text-espresso font-sans selection:bg-soft-yellow selection:text-espresso">
-        {children}
+        <WakeupProvider>
+          <AppShell>{children}</AppShell>
+        </WakeupProvider>
       </body>
     </html>
   );

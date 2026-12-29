@@ -135,58 +135,58 @@ export function CoffeeMenu({
                     </span>
                   )}
 
-                  {/* Row primary toggle area */}
-                  <button
-                    type="button"
-                    onClick={() => onToggleTier(tier)}
-                    aria-pressed={isSelected}
-                    className="flex items-start gap-2.5 text-left min-w-0 cursor-pointer"
-                  >
-                    {/* Circular Checkbox */}
-                    <span
-                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
-                        isSelected
-                          ? "border-espresso bg-espresso text-white scale-105"
-                          : "border-[#C9C4BC] bg-white group-hover:border-espresso"
-                      }`}
-                    >
-                      {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
-                    </span>
-
-                    {/* Illustration */}
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-espresso/10 bg-white transition-transform group-hover:scale-105">
-                      <TierIllustration tierId={tier.id} className="h-8 w-8" />
-                    </div>
-
-                    {/* Text */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-semibold text-sm text-espresso leading-tight">
-                          {tier.name}
-                        </span>
-                        {isFeatured && (
-                          <span className="inline-flex items-center rounded-full border border-espresso bg-soft-yellow px-1.5 py-0.5 text-[9px] font-bold text-espresso leading-none">
-                            ★ Fav
-                          </span>
-                        )}
-                        {tier.badge && !isFeatured && (
-                          <span className="rounded-full border border-espresso/20 bg-white px-1.5 py-0.5 text-[9px] font-semibold text-coffee leading-none">
-                            {tier.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[11px] text-coffee mt-0.5 leading-snug">
-                        {tier.description}
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* Bottom controls: Price + inline stepper */}
-                  <div className="flex items-center justify-between gap-2 pl-7">
+                  {/* Row primary toggle area + top-right price */}
+                  <div className="flex items-start gap-2.5 min-w-0">
                     <button
                       type="button"
                       onClick={() => onToggleTier(tier)}
-                      className={`font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                      aria-pressed={isSelected}
+                      className="flex flex-1 items-start gap-2.5 text-left min-w-0 cursor-pointer"
+                    >
+                      {/* Circular Checkbox */}
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
+                          isSelected
+                            ? "border-espresso bg-espresso text-white scale-105"
+                            : "border-[#C9C4BC] bg-white group-hover:border-espresso"
+                        }`}
+                      >
+                        {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
+                      </span>
+
+                      {/* Illustration */}
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-espresso/10 bg-white transition-transform group-hover:scale-105">
+                        <TierIllustration tierId={tier.id} className="h-8 w-8" />
+                      </div>
+
+                      {/* Text */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-semibold text-sm text-espresso leading-tight">
+                            {tier.name}
+                          </span>
+                          {isFeatured && (
+                            <span className="inline-flex items-center rounded-full border border-espresso bg-soft-yellow px-1.5 py-0.5 text-[9px] font-bold text-espresso leading-none">
+                              ★ Fav
+                            </span>
+                          )}
+                          {tier.badge && !isFeatured && (
+                            <span className="rounded-full border border-espresso/20 bg-white px-1.5 py-0.5 text-[9px] font-semibold text-coffee leading-none">
+                              {tier.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-coffee mt-0.5 leading-snug">
+                          {tier.description}
+                        </p>
+                      </div>
+                    </button>
+
+                    {/* Price pill right-aligned on the top row (no hollow gap!) */}
+                    <button
+                      type="button"
+                      onClick={() => onToggleTier(tier)}
+                      className={`shrink-0 font-mono text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                         isSelected
                           ? "border-espresso bg-soft-yellow text-espresso"
                           : "border-espresso/15 bg-white text-espresso"
@@ -194,18 +194,24 @@ export function CoffeeMenu({
                     >
                       ₹{isSelected ? tier.amount * qty : tier.amount}
                     </button>
+                  </div>
 
-                    {isSelected ? (
+                  {/* Stepper only appears cleanly when selected */}
+                  {isSelected && (
+                    <div className="flex items-center justify-between gap-2 pl-7 pt-1 border-t border-dashed border-espresso/15">
+                      <span className="text-[10px] font-mono text-coffee">
+                        ₹{tier.amount} × {qty}
+                      </span>
                       <div className="inline-flex items-center rounded-full border-2 border-espresso bg-white overflow-hidden">
                         <button
                           type="button"
                           aria-label={`Remove one ${tier.name}`}
                           onClick={() => onChangeTierQty(tier, qty - 1)}
-                          className="h-7 w-7 flex items-center justify-center hover:bg-cream cursor-pointer"
+                          className="h-6 w-7 flex items-center justify-center hover:bg-cream cursor-pointer"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
-                        <span className="min-w-[1.6rem] text-center font-mono text-xs font-bold">
+                        <span className="min-w-[1.5rem] text-center font-mono text-xs font-bold">
                           {qty}
                         </span>
                         <button
@@ -218,21 +224,13 @@ export function CoffeeMenu({
                             )
                           }
                           disabled={qty >= CAFE_CONFIG.maxQuantity}
-                          className="h-7 w-7 flex items-center justify-center hover:bg-cream disabled:opacity-40 cursor-pointer"
+                          className="h-6 w-7 flex items-center justify-center hover:bg-cream disabled:opacity-40 cursor-pointer"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onToggleTier(tier)}
-                        className="text-[11px] font-semibold text-coffee hover:text-espresso cursor-pointer"
-                      >
-                        + Add
-                      </button>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

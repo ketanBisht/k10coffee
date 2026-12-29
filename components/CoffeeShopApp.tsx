@@ -453,7 +453,7 @@ export function CoffeeShopApp() {
     (Object.keys(tierQuantities)[0] as TierId | undefined) ?? "custom";
 
   return (
-    <div className="min-h-screen paper-grain pb-28 sm:pb-32">
+    <div className="min-h-screen paper-grain pb-24 lg:pb-12">
       <CursorAccent />
       <ToastBanner toast={toast} onClose={() => setToast(null)} />
 
@@ -522,28 +522,35 @@ export function CoffeeShopApp() {
                 )}
               </div>
 
-              <div className="inline-block rounded-2xl border-2 border-espresso bg-cream px-4 py-2 text-sm sm:text-base font-medium text-espresso shadow-[0px_2px_0px_#23201E]">
+              <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso leading-snug">
+                Help Mochi get me a coffee ☕
+              </h1>
+
+              <div className="mt-2 w-full rounded-2xl border-2 border-espresso bg-cream px-4 py-2 text-sm font-medium text-espresso shadow-[0px_2px_0px_#23201E]">
                 &ldquo;{pandaSpeech}&rdquo;
               </div>
 
-              <p className="mt-2 text-xs text-coffee leading-relaxed">
-                Boop Mochi&apos;s nose · Mix &amp; match tips so I can grab a real
-                coffee · Zero fees, zero guilt.
-              </p>
-
-              {hydrated && cafeState.unlockedBadges.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                  <Award className="h-3.5 w-3.5 text-coffee" />
-                  {cafeState.unlockedBadges.map((b) => (
+              <div className="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-[11px]">
+                <span className="rounded-full border border-espresso/20 bg-cream px-2.5 py-0.5 font-medium text-coffee">
+                  100% direct UPI
+                </span>
+                <span className="rounded-full border border-espresso/20 bg-cream px-2.5 py-0.5 font-medium text-coffee">
+                  No login needed
+                </span>
+                <span className="rounded-full border border-espresso/20 bg-cream px-2.5 py-0.5 font-medium text-coffee">
+                  Boop Mochi 7×
+                </span>
+                {hydrated &&
+                  cafeState.unlockedBadges.map((b) => (
                     <span
                       key={b}
-                      className="rounded-full border border-espresso/25 bg-soft-yellow/60 px-2 py-0.5 text-[10px] font-semibold text-espresso"
+                      className="inline-flex items-center gap-1 rounded-full border border-espresso/30 bg-soft-yellow/70 px-2.5 py-0.5 font-semibold text-espresso"
                     >
+                      <Award className="h-3 w-3" />
                       {b}
                     </span>
                   ))}
-                </div>
-              )}
+              </div>
             </div>
           </div>
 
@@ -724,8 +731,8 @@ export function CoffeeShopApp() {
         </footer>
       </div>
 
-      {/* Floating Safe-Area Responsive Bottom Dock */}
-      <div className="fixed inset-x-0 bottom-0 z-30 pointer-events-none px-3.5 sm:px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+      {/* Floating Safe-Area Responsive Bottom Dock (Mobile / Tablet only) */}
+      <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 pointer-events-none px-3.5 sm:px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
         <div className="pointer-events-auto mx-auto flex max-w-md items-center gap-2 sm:gap-2.5">
           <button
             type="button"

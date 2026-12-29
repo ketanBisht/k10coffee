@@ -1,9 +1,9 @@
 export const CAFE_CONFIG = {
-  brandName: "buyk10",
-  tagline: "Internet Coffee Shop & Questionable Life Advice",
+  brandName: "wakeupk10",
+  tagline: "Help the panda wake up k10 with coffee",
   // Replace with your real UPI ID via NEXT_PUBLIC_UPI_ID in .env.local
   upiId: process.env.NEXT_PUBLIC_UPI_ID || "buyk10@upi",
-  payeeName: process.env.NEXT_PUBLIC_PAYEE_NAME || "buyk10 Coffee Shop",
+  payeeName: process.env.NEXT_PUBLIC_PAYEE_NAME || "wakeupk10",
   // Daily coffee meter settings (configurable!)
   dailyGoalInr: Number(process.env.NEXT_PUBLIC_DAILY_GOAL_INR) || 750,
   // Explicitly labeled demo baseline for visual illustration — NOT verified payments

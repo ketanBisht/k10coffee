@@ -65,7 +65,7 @@ export function UpiCheckoutModal({
       ? `${cartItems[0].name} ×${cartItems[0].quantity}`
       : `${cartItems.reduce((s, i) => s + i.quantity, 0)} tips combined`;
 
-  const upiNote = `buyk10: ${cartItems
+  const upiNote = `wakeupk10: ${cartItems
     .map((i) => `${i.name}x${i.quantity}`)
     .join(", ")}`;
   const upiUri = buildUpiUri(totalAmount, upiNote);
@@ -278,7 +278,7 @@ export function UpiCheckoutModal({
                 Thank-You Acknowledgement
               </span>
               <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-espresso">
-                Mochi is doing a happy dance!
+                k10 is officially waking up!
               </h3>
               <p className="mt-1.5 font-serif italic text-base sm:text-lg text-espresso-soft max-w-md mx-auto">
                 &ldquo;{thankYouMessage}&rdquo;
@@ -321,7 +321,7 @@ export function UpiCheckoutModal({
               onClick={onClose}
               className="nondo-pill-btn w-full bg-espresso py-3 text-sm font-bold text-white hover:bg-espresso-soft cursor-pointer"
             >
-              Back to Mochi&apos;s Tip Jar
+              Back to wakeupk10
             </button>
           </div>
         )}
